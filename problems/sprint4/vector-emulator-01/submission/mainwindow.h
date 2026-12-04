@@ -20,6 +20,11 @@ public:
     ~MainWindow();
 
 private slots:
+void on_weekdaysButton_clicked();
+void on_monthsButton_clicked();
+void on_popBackButton_clicked();
+void on_pushBackButton_clicked();
+void on_clearButton_clicked();
 
 private:
     void ApplyModel();
