@@ -1,0 +1,222 @@
+/********************************************************************************
+** Form generated from reading UI file 'mainwindow.ui'
+**
+** Created by: Qt User Interface Compiler version 6.10.2
+**
+** WARNING! All changes made in this file will be lost when recompiling UI file!
+********************************************************************************/
+
+#ifndef UI_MAINWINDOW_H
+#define UI_MAINWINDOW_H
+
+#include <QtCore/QVariant>
+#include <QtWidgets/QApplication>
+#include <QtWidgets/QGridLayout>
+#include <QtWidgets/QLabel>
+#include <QtWidgets/QLineEdit>
+#include <QtWidgets/QListWidget>
+#include <QtWidgets/QMainWindow>
+#include <QtWidgets/QPushButton>
+#include <QtWidgets/QSpacerItem>
+#include <QtWidgets/QWidget>
+
+QT_BEGIN_NAMESPACE
+
+class Ui_MainWindow
+{
+public:
+    QWidget *centralwidget;
+    QListWidget *list_widget;
+    QWidget *gridLayoutWidget_5;
+    QGridLayout *gridLayout_5;
+    QGridLayout *gridLayout_2;
+    QPushButton *leftButton;
+    QGridLayout *gridLayout;
+    QGridLayout *gridLayout_4;
+    QLineEdit *txt_elem_content;
+    QPushButton *editButton;
+    QPushButton *clearButton;
+    QLabel *methodsLabel;
+    QPushButton *popBackButton;
+    QPushButton *pushBackButton;
+    QPushButton *eraseButton;
+    QPushButton *insertButton;
+    QPushButton *rightButton;
+    QLabel *presetsLabel;
+    QPushButton *endButton;
+    QPushButton *weekdaysButton;
+    QPushButton *monthsButton;
+    QPushButton *beginButton;
+    QLabel *label_2;
+    QGridLayout *gridLayout_3;
+    QLabel *label;
+    QLineEdit *txt_size;
+    QSpacerItem *verticalSpacer;
+
+    void setupUi(QMainWindow *MainWindow)
+    {
+        if (MainWindow->objectName().isEmpty())
+            MainWindow->setObjectName("MainWindow");
+        MainWindow->resize(600, 647);
+        centralwidget = new QWidget(MainWindow);
+        centralwidget->setObjectName("centralwidget");
+        list_widget = new QListWidget(centralwidget);
+        list_widget->setObjectName("list_widget");
+        list_widget->setGeometry(QRect(15, 21, 291, 601));
+        gridLayoutWidget_5 = new QWidget(centralwidget);
+        gridLayoutWidget_5->setObjectName("gridLayoutWidget_5");
+        gridLayoutWidget_5->setGeometry(QRect(310, 20, 286, 601));
+        gridLayout_5 = new QGridLayout(gridLayoutWidget_5);
+        gridLayout_5->setObjectName("gridLayout_5");
+        gridLayout_5->setContentsMargins(0, 0, 0, 0);
+        gridLayout_2 = new QGridLayout();
+        gridLayout_2->setObjectName("gridLayout_2");
+        leftButton = new QPushButton(gridLayoutWidget_5);
+        leftButton->setObjectName("leftButton");
+
+        gridLayout_2->addWidget(leftButton, 2, 0, 1, 1);
+
+        gridLayout = new QGridLayout();
+        gridLayout->setObjectName("gridLayout");
+        gridLayout_4 = new QGridLayout();
+        gridLayout_4->setObjectName("gridLayout_4");
+        txt_elem_content = new QLineEdit(gridLayoutWidget_5);
+        txt_elem_content->setObjectName("txt_elem_content");
+
+        gridLayout_4->addWidget(txt_elem_content, 0, 0, 1, 1);
+
+        editButton = new QPushButton(gridLayoutWidget_5);
+        editButton->setObjectName("editButton");
+
+        gridLayout_4->addWidget(editButton, 0, 1, 1, 1);
+
+
+        gridLayout->addLayout(gridLayout_4, 1, 0, 1, 2);
+
+        clearButton = new QPushButton(gridLayoutWidget_5);
+        clearButton->setObjectName("clearButton");
+
+        gridLayout->addWidget(clearButton, 5, 0, 1, 1);
+
+        methodsLabel = new QLabel(gridLayoutWidget_5);
+        methodsLabel->setObjectName("methodsLabel");
+
+        gridLayout->addWidget(methodsLabel, 2, 0, 1, 1);
+
+        popBackButton = new QPushButton(gridLayoutWidget_5);
+        popBackButton->setObjectName("popBackButton");
+
+        gridLayout->addWidget(popBackButton, 3, 0, 1, 1);
+
+        pushBackButton = new QPushButton(gridLayoutWidget_5);
+        pushBackButton->setObjectName("pushBackButton");
+
+        gridLayout->addWidget(pushBackButton, 3, 1, 1, 1);
+
+        eraseButton = new QPushButton(gridLayoutWidget_5);
+        eraseButton->setObjectName("eraseButton");
+
+        gridLayout->addWidget(eraseButton, 4, 0, 1, 1);
+
+        insertButton = new QPushButton(gridLayoutWidget_5);
+        insertButton->setObjectName("insertButton");
+
+        gridLayout->addWidget(insertButton, 4, 1, 1, 1);
+
+
+        gridLayout_2->addLayout(gridLayout, 0, 0, 1, 2);
+
+        rightButton = new QPushButton(gridLayoutWidget_5);
+        rightButton->setObjectName("rightButton");
+
+        gridLayout_2->addWidget(rightButton, 2, 1, 1, 1);
+
+        presetsLabel = new QLabel(gridLayoutWidget_5);
+        presetsLabel->setObjectName("presetsLabel");
+
+        gridLayout_2->addWidget(presetsLabel, 4, 0, 1, 1);
+
+        endButton = new QPushButton(gridLayoutWidget_5);
+        endButton->setObjectName("endButton");
+
+        gridLayout_2->addWidget(endButton, 3, 1, 1, 1);
+
+        weekdaysButton = new QPushButton(gridLayoutWidget_5);
+        weekdaysButton->setObjectName("weekdaysButton");
+
+        gridLayout_2->addWidget(weekdaysButton, 5, 0, 1, 1);
+
+        monthsButton = new QPushButton(gridLayoutWidget_5);
+        monthsButton->setObjectName("monthsButton");
+
+        gridLayout_2->addWidget(monthsButton, 5, 1, 1, 1);
+
+        beginButton = new QPushButton(gridLayoutWidget_5);
+        beginButton->setObjectName("beginButton");
+
+        gridLayout_2->addWidget(beginButton, 3, 0, 1, 1);
+
+        label_2 = new QLabel(gridLayoutWidget_5);
+        label_2->setObjectName("label_2");
+
+        gridLayout_2->addWidget(label_2, 1, 0, 1, 1);
+
+
+        gridLayout_5->addLayout(gridLayout_2, 0, 0, 1, 1);
+
+        gridLayout_3 = new QGridLayout();
+        gridLayout_3->setObjectName("gridLayout_3");
+        label = new QLabel(gridLayoutWidget_5);
+        label->setObjectName("label");
+
+        gridLayout_3->addWidget(label, 0, 0, 1, 1);
+
+        txt_size = new QLineEdit(gridLayoutWidget_5);
+        txt_size->setObjectName("txt_size");
+
+        gridLayout_3->addWidget(txt_size, 0, 1, 1, 1);
+
+
+        gridLayout_5->addLayout(gridLayout_3, 2, 0, 1, 1);
+
+        verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+
+        gridLayout_5->addItem(verticalSpacer, 1, 0, 1, 1);
+
+        MainWindow->setCentralWidget(centralwidget);
+
+        retranslateUi(MainWindow);
+
+        QMetaObject::connectSlotsByName(MainWindow);
+    } // setupUi
+
+    void retranslateUi(QMainWindow *MainWindow)
+    {
+        MainWindow->setWindowTitle(QCoreApplication::translate("MainWindow", "std::vector demo", nullptr));
+        leftButton->setText(QCoreApplication::translate("MainWindow", "--", nullptr));
+        editButton->setText(QCoreApplication::translate("MainWindow", "Edit", nullptr));
+        clearButton->setText(QCoreApplication::translate("MainWindow", "clear", nullptr));
+        methodsLabel->setText(QCoreApplication::translate("MainWindow", "\320\234\320\265\321\202\320\276\320\264\321\213", nullptr));
+        popBackButton->setText(QCoreApplication::translate("MainWindow", "pop_back", nullptr));
+        pushBackButton->setText(QCoreApplication::translate("MainWindow", "push_back", nullptr));
+        eraseButton->setText(QCoreApplication::translate("MainWindow", "erase", nullptr));
+        insertButton->setText(QCoreApplication::translate("MainWindow", "insert", nullptr));
+        rightButton->setText(QCoreApplication::translate("MainWindow", "++", nullptr));
+        presetsLabel->setText(QCoreApplication::translate("MainWindow", "\320\227\320\260\320\263\320\276\321\202\320\276\320\262\320\272\320\270", nullptr));
+        endButton->setText(QCoreApplication::translate("MainWindow", "end", nullptr));
+        weekdaysButton->setText(QCoreApplication::translate("MainWindow", "= \320\264\320\275\320\270 \320\275\320\265\320\264\320\265\320\273\320\270", nullptr));
+        monthsButton->setText(QCoreApplication::translate("MainWindow", "= \320\274\320\265\321\201\321\217\321\206\321\213", nullptr));
+        beginButton->setText(QCoreApplication::translate("MainWindow", "begin", nullptr));
+        label_2->setText(QCoreApplication::translate("MainWindow", "\320\230\321\202\320\265\321\200\320\260\321\202\320\276\321\200\321\213", nullptr));
+        label->setText(QCoreApplication::translate("MainWindow", "Size ():", nullptr));
+    } // retranslateUi
+
+};
+
+namespace Ui {
+    class MainWindow: public Ui_MainWindow {};
+} // namespace Ui
+
+QT_END_NAMESPACE
+
+#endif // UI_MAINWINDOW_H
