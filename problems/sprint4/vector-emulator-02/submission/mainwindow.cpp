@@ -233,6 +233,46 @@ void MainWindow::on_clearButton_clicked() {
     ApplyModel();
 }
 
+void MainWindow::on_btn_resize_clicked() {
+/* Читаем новый размер. Если ввели не целое число 
+или число отрицательное,оставляем вектор как есть. */
+        bool ok;
+        const int new_size =  ui->txt_size->text().toInt(&ok);
+            if (!ok || new_size < 0) {
+                return;}
+/* После resize старый итератор может стать недействительным. */
+    vector_model_.item.resize(new_size);
+    vector_model_.iterator = vector_model_.items.begin();
+    ApplyModel();
+}
+
+void MainWindow::on_btn_reserve_clicked() {
+/* Читаем новый размер. Если ввели не целое число 
+или число отрицательное,оставляем вектор как есть. */
+   bool ok;
+    const int new_capacity = ui->txt_capacity->text().toInt(&ok);
+        if (!ok || new_capacity < 0) {
+            return;
+        }
+//Ограничение по условию задания, вместимостььне больше 1000
+    if (new_capacity > 1000) {
+        return;
+    }
+//записываем вектор в короткое имя для простоты 
+    auto& items = vector_model_.items;
+    const auto old_capacity = items.capacity();
+
+    items.reserve(new_capacity);
+// Если ищменилась вместимость то меняем итератор 
+    if (items.capacity() != old_capacity) {
+        vector_model_.iterator = items.begin();
+    }
+
+ApplyModel();
+
+
+}
+
 /* Кнопки с днями недели и месяцами заменяют всё содержимое вектора.
    После замены выделяем первый элемент нового набора. */
 
