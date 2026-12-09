@@ -105,6 +105,9 @@ void MainWindow::ApplyModel() {
     /* Размер берём у вектора: фиктивная строка "end" в него не входит. */
     ui->txt_size->setText(QString::number(items.size()));
 
+    //Размер вместимости вектора 
+    ui->txt_capacity->setText(QString::number(items.capacity()));
+
     /* При пустом векторе удалять последний элемент нельзя. */
     ui->popBackButton->setDisabled(items.empty());
 
@@ -258,15 +261,10 @@ void MainWindow::on_btn_reserve_clicked() {
     if (new_capacity > 1000) {
         return;
     }
-//записываем вектор в короткое имя для простоты 
-    auto& items = vector_model_.items;
-    const auto old_capacity = items.capacity();
 
-    items.reserve(new_capacity);
-// Если ищменилась вместимость то меняем итератор 
-    if (items.capacity() != old_capacity) {
-        vector_model_.iterator = items.begin();
-    }
+    vector_model_.items.reserve(new_capacity);
+    vector_model_.iterator = vexlor_model_.items.begin();
+    
 
 ApplyModel();
 
