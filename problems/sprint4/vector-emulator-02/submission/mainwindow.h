@@ -39,6 +39,11 @@ void on_list_widget_currentRowChanged(int currentRow);
 //Кнопки resize & capcity
 void on_btn_resize_clicked();
 void on_btn_reserve_clicked();
+//Поиск минимума максимума поиск элемента подсчет
+void btn_min_element();
+void btn_max_element();
+void btn_find();
+void btn_count();
 
 private:
     void ApplyIterator();
