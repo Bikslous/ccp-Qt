@@ -40,10 +40,10 @@ void on_list_widget_currentRowChanged(int currentRow);
 void on_btn_resize_clicked();
 void on_btn_reserve_clicked();
 //Поиск минимума максимума поиск элемента подсчет
-void btn_min_element();
-void btn_max_element();
-void btn_find();
-void btn_count();
+void btn_min_element_clicked();
+void btn_max_element_clicked();
+void btn_find_clicked();
+void btn_count_clicked();
 
 private:
     void ApplyIterator();
