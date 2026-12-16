@@ -36,14 +36,8 @@ void on_leftButton_clicked();
 void on_rightButton_clicked();
 void on_endButton_clicked();
 void on_list_widget_currentRowChanged(int currentRow);
-//Кнопки resize & capcity
-void on_btn_resize_clicked();
-void on_btn_reserve_clicked();
-//Поиск минимума максимума поиск элемента подсчет
-void btn_min_element_clicked();
-void btn_max_element_clicked();
-void btn_find_clicked();
-void btn_count_clicked();
+
+
 
 private:
     void ApplyIterator();

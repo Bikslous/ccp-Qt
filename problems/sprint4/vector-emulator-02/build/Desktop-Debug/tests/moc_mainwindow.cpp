@@ -53,7 +53,13 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         "on_rightButton_clicked",
         "on_endButton_clicked",
         "on_list_widget_currentRowChanged",
-        "currentRow"
+        "currentRow",
+        "on_btn_resize_clicked",
+        "on_btn_reserve_clicked",
+        "on_btn_min_element_clicked",
+        "on_btn_max_element_clicked",
+        "on_btn_find_clicked",
+        "on_btn_count_clicked"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -85,6 +91,18 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         QtMocHelpers::SlotData<void(int)>(14, 2, QMC::AccessPrivate, QMetaType::Void, {{
             { QMetaType::Int, 15 },
         }}),
+        // Slot 'on_btn_resize_clicked'
+        QtMocHelpers::SlotData<void()>(16, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_btn_reserve_clicked'
+        QtMocHelpers::SlotData<void()>(17, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_btn_min_element_clicked'
+        QtMocHelpers::SlotData<void()>(18, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_btn_max_element_clicked'
+        QtMocHelpers::SlotData<void()>(19, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_btn_find_clicked'
+        QtMocHelpers::SlotData<void()>(20, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'on_btn_count_clicked'
+        QtMocHelpers::SlotData<void()>(21, 2, QMC::AccessPrivate, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -121,6 +139,12 @@ void MainWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         case 10: _t->on_rightButton_clicked(); break;
         case 11: _t->on_endButton_clicked(); break;
         case 12: _t->on_list_widget_currentRowChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 13: _t->on_btn_resize_clicked(); break;
+        case 14: _t->on_btn_reserve_clicked(); break;
+        case 15: _t->on_btn_min_element_clicked(); break;
+        case 16: _t->on_btn_max_element_clicked(); break;
+        case 17: _t->on_btn_find_clicked(); break;
+        case 18: _t->on_btn_count_clicked(); break;
         default: ;
         }
     }
@@ -145,14 +169,14 @@ int MainWindow::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 13)
+        if (_id < 19)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 13;
+        _id -= 19;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 13)
+        if (_id < 19)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 13;
+        _id -= 19;
     }
     return _id;
 }

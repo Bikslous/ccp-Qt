@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE QtCreatorProject>
-<!-- Written by QtCreator 18.0.2, 2026-12-06T14:11:52. -->
+<!-- Written by QtCreator 18.0.2, 2026-12-16T11:45:43. -->
 <qtcreator>
  <data>
   <variable>EnvironmentId</variable>
@@ -71,10 +71,7 @@
     <value type="bool" key="AutoTest.Framework.QtTest">true</value>
    </valuemap>
    <value type="bool" key="AutoTest.ApplyFilter">false</value>
-   <valuemap type="QVariantMap" key="AutoTest.CheckStates">
-    <value type="Qt::CheckState" key="1@/home/bikslou/ccp-Qt/cpp-gt-clean/problems/sprint4/vector-emulator-02/tests/tests.cpp:cleanup">Unchecked</value>
-    <value type="Qt::CheckState" key="1@/home/bikslou/ccp-Qt/cpp-gt-clean/problems/sprint4/vector-emulator-02/tests/tests.cpp:init">Unchecked</value>
-   </valuemap>
+   <valuemap type="QVariantMap" key="AutoTest.CheckStates"/>
    <valuelist type="QVariantList" key="AutoTest.PathFilters"/>
    <value type="int" key="AutoTest.RunAfterBuild">0</value>
    <value type="bool" key="AutoTest.UseGlobal">true</value>

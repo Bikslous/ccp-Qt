@@ -70,8 +70,10 @@ void MainWindow::on_list_widget_currentRowChanged(int currentRow) {
         static_cast<std::size_t>(currentRow) > vector_model_.items.size()) {
         return;
     }
+
     /* Отсчитываем currentRow позиций от начала вектора. */
     vector_model_.iterator = vector_model_.items.begin() + currentRow;
+
     /* Показываем текст и доступные действия для этой позиции. */
     ApplyIterator();
 }
@@ -82,10 +84,13 @@ void MainWindow::ApplyModel() {
     /* Запоминаем итератор до очистки: при изменении выделения
        список может отправить сигнал currentRowChanged. */
     auto preserve_iter = vector_model_.iterator;
+
     /* Очищаем виджет на экране. Строки вектора остаются на месте. */
     ui->list_widget->clear();
+
     /* Короткое имя для вектора. Ссылка & позволяет читать его без копии. */
     const auto& items = vector_model_.items;
+
     /* Каждому элементу вектора соответствует одна строка списка:
        i — её номер, items[i] — текст элемента. */
     for (std::size_t i = 0; i < items.size(); ++i) {
@@ -93,16 +98,19 @@ void MainWindow::ApplyModel() {
             QString::number(i) + ": " + QString::fromStdString(items[i])
         );
     }
+
     /* Добавляем "end" только в виджет и только один раз, после цикла. */
     ui->list_widget->addItem("end");
+
     /* Размер берём у вектора: фиктивная строка "end" в него не входит. */
     ui->txt_size->setText(QString::number(items.size()));
-    //Размер вместимости вектора 
-    ui->txt_capacity->setText(QString::number(items.capacity()));
+
     /* При пустом векторе удалять последний элемент нельзя. */
     ui->popBackButton->setDisabled(items.empty());
+
     /* Возвращаем сохранённую позицию после заполнения списка. */
     vector_model_.iterator = preserve_iter;
+
     /* Теперь строка для этой позиции существует и её можно выделить. */
     ApplyIterator();
 }
@@ -127,6 +135,7 @@ void MainWindow::on_leftButton_clicked() {
     if (vector_model_.iterator == vector_model_.items.begin()) {
         return;
     }
+
     /* Из end() непустого вектора этот шаг приведёт на последний элемент. */
     --vector_model_.iterator;
     ApplyIterator();
@@ -137,6 +146,7 @@ void MainWindow::on_rightButton_clicked() {
     if (vector_model_.iterator == vector_model_.items.end()) {
         return;
     }
+
     ++vector_model_.iterator;
     ApplyIterator();
 }
@@ -148,10 +158,13 @@ void MainWindow::on_editButton_clicked() {
     if (vector_model_.iterator == vector_model_.items.end()) {
         return;
     }
+
     /* Поле возвращает QString, а вектор хранит std::string. */
     const auto txt_elem_content = ui->txt_elem_content->text().toStdString();
+
     /* Присваивание через * меняет сам элемент вектора. */
     *vector_model_.iterator = txt_elem_content;
+
     /* Показываем изменённый текст в списке. */
     ApplyModel();
 }
@@ -161,10 +174,13 @@ void MainWindow::on_eraseButton_clicked() {
     if (vector_model_.iterator == vector_model_.items.end()) {
         return;
     }
+
     /* Передаём позицию без звёздочки: erase нужно знать, где удалять. */
     vector_model_.items.erase(vector_model_.iterator);
+
     /* Старый итератор недействителен. Берём начало уже изменённого вектора. */
     vector_model_.iterator = vector_model_.items.begin();
+
     /* Обновляем строки, их номера, размер и выделение. */
     ApplyModel();
 }
@@ -172,11 +188,14 @@ void MainWindow::on_eraseButton_clicked() {
 void MainWindow::on_insertButton_clicked() {
     /* Считываем текст, который пользователь хочет вставить. */
     const auto txt_elem_content = ui->txt_elem_content->text().toStdString();
+
     /* Первый аргумент — перед какой позицией вставить, второй — что вставить.
        Если позиция равна end(), новая строка окажется в конце вектора. */
     vector_model_.items.insert(vector_model_.iterator, txt_elem_content);
+
     /* После вставки заново устанавливаем итератор на начало. */
     vector_model_.iterator = vector_model_.items.begin();
+
     /* Показываем в списке новый элемент и пересчитанные номера. */
     ApplyModel();
 }
@@ -185,6 +204,7 @@ void MainWindow::on_popBackButton_clicked() {
     /* Кнопка доступна только для непустого вектора.
        Удаляется последний элемент независимо от выделенной строки. */
     vector_model_.items.pop_back();
+
     /* Итератор мог указывать на удалённый элемент или на прежний end(). */
     vector_model_.iterator = vector_model_.items.begin();
     ApplyModel();
@@ -193,8 +213,10 @@ void MainWindow::on_popBackButton_clicked() {
 void MainWindow::on_pushBackButton_clicked() {
     /* Берём текст из поля ввода элемента. Поле txt_size хранит размер. */
     const auto txt_elem_content = ui->txt_elem_content->text().toStdString();
+
     /* push_back всегда добавляет в конец, независимо от выделения. */
     vector_model_.items.push_back(txt_elem_content);
+
     /* При добавлении вектор может переместиться в памяти.
        Устанавливаем действительный итератор до вызова ApplyModel(). */
     vector_model_.iterator = vector_model_.items.begin();
@@ -204,79 +226,16 @@ void MainWindow::on_pushBackButton_clicked() {
 void MainWindow::on_clearButton_clicked() {
     /* Здесь clear() вызван у вектора, поэтому удаляются сами данные. */
     vector_model_.items.clear();
+
     /* У пустого вектора begin() совпадает с end().
        После обновления на экране останется одна строка "end", а размер будет 0. */
     vector_model_.iterator = vector_model_.items.begin();
     ApplyModel();
 }
 
-void MainWindow::on_btn_resize_clicked() {
-/* Читаем новый размер. Если ввели не целое число 
-или число отрицательное,оставляем вектор как есть. */
-        bool ok;
-        const int new_size =  ui->txt_size->text().toInt(&ok);
-            if (!ok || new_size < 0) {
-                return;}
-/* После resize старый итератор может стать недействительным. */
-    vector_model_.item.resize(new_size);
-    vector_model_.iterator = vector_model_.items.begin();
-    ApplyModel();
-}
-
-void MainWindow::on_btn_reserve_clicked() {
-/* Читаем новый размер. Если ввели не целое число 
-или число отрицательное,оставляем вектор как есть. */
-   bool ok;
-    const int new_capacity = ui->txt_capacity->text().toInt(&ok);
-        if (!ok || new_capacity < 0) {
-            return;
-        }
-//Ограничение по условию задания, вместимостььне больше 1000
-    if (new_capacity > 1000) {
-        return;
-    }
-    vector_model_.items.reserve(new_capacity);
-    vector_model_.iterator = vector_model_.items.begin();
-ApplyModel();
-}
-
-void MainWindow::on_btn_min_element_clicked() {
-    auto first = vector_model_.items.begin();
-    auto last = vector_model_.items.end();
-    auto it = std::min_element(first, last);
-    if (it != last) {
-vector_model_.iterator=it;
-}
-ApplyIterator();
-}
-
-void MainWindow::on_btn_max_element_clicked() {
-    auto first = vector_model_.items.begin();
-    auto last = vector_model_.items.end();
-    auto it = std::max_element(first, last);
-    if (it != last) {
-vector_model_.iterator=it;
-}
-ApplyIterator();
-}
-
-void MainWindow::on_btn_find_clicked(){
-auto first = vector_model_.items.begin();
-auto last =vector_model_.items.end();
-auto it = std::find(first, last, ui->txt_elem_content->text());
-vector_model_.iterator=it;
-ApplyIterator();
-}
-
-void MainWindow::on_btn_count_clicked(){
-auto first = vector_model_.items.begin();
-auto last =vector_model_.items.end();
-auto count = std::count(first, last, ui->txt_count->text());
-ui->lbl_count->setText(QString::number(count));
-}
-
 /* Кнопки с днями недели и месяцами заменяют всё содержимое вектора.
    После замены выделяем первый элемент нового набора. */
+
 void MainWindow::on_weekdaysButton_clicked() {
     /* static — набор создаётся один раз; const — его содержимое неизменно. */
     static const std::vector<std::string> days_of_week = {
