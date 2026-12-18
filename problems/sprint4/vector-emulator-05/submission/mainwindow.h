@@ -5,6 +5,7 @@
 #include <QListWidgetItem>
 
 #include "model.h"
+#include <random>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -18,6 +19,7 @@ class MainWindow : public QMainWindow
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
+    void SetRandomGen (const std::mt19937& random_gen);
 
 private slots:
 // Слоты для кнопок, которые мы добавили на форму.
@@ -45,9 +47,16 @@ void on_btn_max_element_clicked();
 void on_btn_find_clicked();
 void on_btn_count_clicked();
 
+void on_btn_sort_clicked();
+void on_btn_sOrT_clicked();
+void on_btn_shuffle_clicked();
+void on_btn_unique_clicked();
+void on_btn_reverse_clicked();
+
 private:
     void ApplyIterator();
     void ApplyModel();
+    std::mt19937 random_gen_{std::random_device{}()};
 
 private:
     Model vector_model_;

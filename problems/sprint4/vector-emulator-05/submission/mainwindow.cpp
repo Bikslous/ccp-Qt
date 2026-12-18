@@ -7,12 +7,13 @@
 #include <QTextStream>
 #include <vector>
 #include <iterator>
+#include <algorithm>
+#include <QString>
 
 /* При создании окна сначала готовим виджеты из Designer,
    а затем показываем в них начальное состояние модели. */
 MainWindow::MainWindow(QWidget *parent)
-    : QMainWindow(parent)
-    , ui(new Ui::MainWindow) {
+    : QMainWindow(parent), ui(new Ui::MainWindow) {
     ui->setupUi(this);
     ApplyModel();
 }
@@ -304,4 +305,42 @@ void MainWindow::on_monthsButton_clicked() {
     vector_model_.items = months_of_year;
     vector_model_.iterator = vector_model_.items.begin();
     ApplyModel();
+}
+void MainWindow::on_btn_sort_clicked(){
+std::sort(vector_model_.items.begin(), vector_model_.items.end());
+ApplyModel();
+}
+
+void MainWindow::on_btn_sOrT_clicked(){
+
+auto li = [](const std::string& a, const std::string& b){
+        return QString::fromStdString(a).toLower() < QString::fromStdString(b).toLower();
+};
+
+std::sort(vector_model_.items.begin(), vector_model_.items.end(),li);
+ApplyModel();
+}
+
+void MainWindow::on_btn_shuffle_clicked(){
+    std::shuffle(vector_model_.items.begin(), vector_model_.items.end(), random_gen_);
+ApplyModel();
+}
+
+void MainWindow::on_btn_unique_clicked(){ 
+if (std::is_sorted(vector_model_.items.begin(), vector_model_.items.end())){
+
+auto to_del = std::unique(vector_model_.items.begin(), vector_model_.items.end());
+vector_model_.items.erase (to_del, vector_model_.items.end()) ;
+vector_model_.iterator =vector_model_.items.begin();
+} else {return;}
+ApplyModel();
+}
+
+void MainWindow::on_btn_reverse_clicked(){
+std::reverse(vector_model_.items.begin(), vector_model_.items.end());
+ApplyModel();
+}
+
+void MainWindow::SetRandomGen (const std::mt19937& random_gen) {
+    random_gen_ = random_gen;
 }
